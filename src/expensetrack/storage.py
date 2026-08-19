@@ -31,3 +31,8 @@ def add_expense(path: Path, expense: Expense) -> None:
     expenses = load_expenses(path)
     expenses.append(expense)
     save_expenses(path, expenses)
+
+
+def clear_expenses(path: Path) -> None:
+    """Delete every stored expense."""
+    save_expenses(path, [])
