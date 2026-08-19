@@ -26,3 +26,11 @@ def format_report(path: Path) -> str:
     for category, cents in sorted(total_by_category(path).items()):
         lines.append(f"  {category}: ${cents / 100:.2f}")
     return "\n".join(lines)
+
+
+def top_category(path: Path) -> str | None:
+    """Category with the highest total spend, or None with no data."""
+    totals = total_by_category(path)
+    if not totals:
+        return None
+    return max(totals, key=totals.get)
