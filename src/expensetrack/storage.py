@@ -11,11 +11,15 @@ def load_expenses(path: Path) -> list[Expense]:
     if not path.is_file():
         return []
     raw = json.loads(path.read_text())
-    return [
-        Expense(amount_cents=e["amount_cents"], category=e["category"],
-                day=date.fromisoformat(e["day"]), note=e.get("note", ""))
-        for e in raw
-    ]
+    expenses = []
+    for e in raw:
+        try:
+            expenses.append(Expense(
+                amount_cents=e["amount_cents"], category=e["category"],
+                day=date.fromisoformat(e["day"]), note=e.get("note", "")))
+        except (KeyError, ValueError):
+            continue
+    return expenses
 
 
 def save_expenses(path: Path, expenses: list[Expense]) -> None:
