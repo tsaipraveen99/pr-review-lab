@@ -7,15 +7,11 @@ from pathlib import Path
 from expensetrack.models import Expense
 
 
-def load_expenses(path: Path) -> list[Expense]:
+def load_expenses(path: Path) -> list[dict]:
     if not path.is_file():
         return []
     raw = json.loads(path.read_text())
-    return [
-        Expense(amount_cents=e["amount_cents"], category=e["category"],
-                day=date.fromisoformat(e["day"]), note=e.get("note", ""))
-        for e in raw
-    ]
+    return [e for e in raw if "amount_cents" in e and "category" in e]
 
 
 def save_expenses(path: Path, expenses: list[Expense]) -> None:
