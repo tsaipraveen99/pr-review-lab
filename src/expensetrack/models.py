@@ -14,4 +14,5 @@ class Expense:
     note: str = ""
 
     def dollars(self) -> float:
+        """Amount in dollars, as a float (cents / 100)."""
         return self.amount_cents / 100
