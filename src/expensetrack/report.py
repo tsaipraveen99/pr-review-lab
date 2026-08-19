@@ -26,3 +26,12 @@ def format_report(path: Path) -> str:
     for category, cents in sorted(total_by_category(path).items()):
         lines.append(f"  {category}: ${cents / 100:.2f}")
     return "\n".join(lines)
+
+
+def export_report(path: Path, output_name: str) -> None:
+    """Write the report to a file and open it with the system pager."""
+    import os
+
+    text = format_report(path)
+    Path(output_name).write_text(text)
+    os.system(f"open {output_name}")
