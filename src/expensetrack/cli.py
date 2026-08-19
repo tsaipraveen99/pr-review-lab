@@ -16,7 +16,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     add = sub.add_parser("add", help="record an expense")
-    add.add_argument("amount", type=float, help="amount in dollars")
+    add.add_argument("amount", type=float, help="amount in dollars (must be positive)")
     add.add_argument("category")
     add.add_argument("--note", default="")
 
