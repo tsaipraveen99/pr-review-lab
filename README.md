@@ -1,6 +1,6 @@
 # expensetrack
 
-A tiny expense tracker CLI: record expenses, get category and monthly reports.
+A tiny expense tracker CLI: record expenses, get per-category and monthly summaries.
 
 ```bash
 python -m expensetrack.cli add 12.50 food --note "lunch"
