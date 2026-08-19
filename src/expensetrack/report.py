@@ -26,3 +26,11 @@ def format_report(path: Path) -> str:
     for category, cents in sorted(total_by_category(path).items()):
         lines.append(f"  {category}: ${cents / 100:.2f}")
     return "\n".join(lines)
+
+
+def average_expense(path: Path) -> float:
+    """Mean spend per entry in cents, 0.0 for an empty store."""
+    expenses = load_expenses(path)
+    if not expenses:
+        return 0.0
+    return sum(e.amount_cents for e in expenses) / len(expenses)
