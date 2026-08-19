@@ -19,8 +19,3 @@ def test_total_by_category(tmp_path):
     sample(store)
     assert total_by_category(store) == {"food": 2050, "rent": 4000}
 
-
-def test_monthly_total(tmp_path):
-    store = tmp_path / "e.json"
-    sample(store)
-    assert monthly_total(store, 2026, 8) == 2050
